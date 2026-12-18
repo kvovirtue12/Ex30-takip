@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EX30_Takip – Login complete</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#ffffff;--fg:#1a1a1a;--muted:#5a5a5a;--line:#d9d9d9}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--muted:#a3a3a3;--line:#333}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:560px;margin:0 auto;padding:40px 20px}
+h1{font-size:26px;margin:0 0 12px}
+p{color:var(--muted)}
+textarea{width:100%;box-sizing:border-box;min-height:110px;padding:12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--fg);font:14px/1.4 ui-monospace,Menlo,monospace}
+button{margin-top:12px;padding:12px 20px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:600 16px system-ui,sans-serif}
+</style>
+</head>
+<body>
+<main>
+<h1>Login complete</h1>
+<p id="msg">You can close this page.</p>
+<div id="box" hidden>
+<p>Copy this code and paste it into your widget script:</p>
+<textarea id="code" readonly></textarea>
+<button id="copy" type="button">Copy code</button>
+</div>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search);
+  var code = p.get('code');
+  if (code) {
+    document.getElementById('box').hidden = false;
+    document.getElementById('code').value = code;
+    document.getElementById('msg').textContent = 'Volvo ID login worked. This page runs only in your browser and sends nothing anywhere.';
+    document.getElementById('copy').onclick = function(){
+      var t = document.getElementById('code');
+      t.select();
+      try { navigator.clipboard.writeText(t.value); } catch(e) { document.execCommand('copy'); }
+      this.textContent = 'Copied';
+    };
+  } else if (p.get('error')) {
+    document.getElementById('msg').textContent = 'Login failed: ' + p.get('error');
+  }
+})();
+</script>
+</main>
+</body>
+</html>
